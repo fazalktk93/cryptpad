@@ -1,0 +1,20 @@
+services:
+  cryptpad:
+    image: cryptpad/cryptpad:latest
+    container_name: cryptpad
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "3003:3003"
+    environment:
+      CPAD_MAIN_DOMAIN: "http://localhost:3000"
+      CPAD_SANDBOX_DOMAIN: "http://localhost:3001"
+      CPAD_CONF: "/cryptpad/config/config.js"   # <-- tell entrypoint EXACT file
+    volumes:
+      - ./data/blob:/cryptpad/blob:Z
+      - ./data/block:/cryptpad/block:Z
+      - ./data/data:/cryptpad/data:Z
+      - ./data/files:/cryptpad/datastore:Z
+      - ./customize:/cryptpad/customize:Z
+      - ./config:/cryptpad/config:Z            # <-- mount WHOLE dir (writable)
+    restart: unless-stopped
